@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Language Translator</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f5f5;
+            background: url("/static/bg.png") no-repeat center center fixed; 
+            background-size: cover;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            background: white;
+            padding: 20px;
+            width: 350px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0px 0px 10px rgba(0,0,0,0.2);
+        }
+
+        textarea {
+            width: 95%;
+            height: 80px;
+            padding: 8px;
+            margin-bottom: 10px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        select {
+            width: 100%;
+            padding: 8px;
+            margin-bottom: 10px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background-color: #8B5E3C;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #6b4226;
+        }
+
+        .output {
+            margin-top: 15px;
+            padding: 10px;
+            background: #f1f1f1;
+            border-radius: 5px;
+            min-height: 40px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Language Translator</h2>
+
+    <form method="POST">
+
+        <textarea name="text" placeholder="Enter text...">{{ input_text }}</textarea>
+
+        <select name="lang">
+            <option value="">Select Language</option>
+
+            <option value="fr" {% if selected_lang == "fr" %}selected{% endif %}>French</option>
+            <option value="hi" {% if selected_lang == "hi" %}selected{% endif %}>Hindi</option>
+            <option value="es" {% if selected_lang == "es" %}selected{% endif %}>Spanish</option>
+            <option value="de" {% if selected_lang == "de" %}selected{% endif %}>German</option>
+            <option value="ja" {% if selected_lang == "ja" %}selected{% endif %}>Japanese</option>
+        </select>
+
+        <button type="submit">Translate</button>
+    </form>
+
+    <div class="output">
+        {{ result }}
+    </div>
+</div>
+
+</body>
+</html>
